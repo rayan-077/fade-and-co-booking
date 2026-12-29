@@ -21,3 +21,16 @@ CREATE TABLE barbers (
   photo_url VARCHAR(255),
   is_active BOOLEAN NOT NULL DEFAULT TRUE
 );
+
+
+CREATE TABLE working_hours(
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    barber_id INT UNSINGED NOT NULL,
+    weekday TINYINT UNSIGNED NOT NULL CHECK(weekday <=6),
+    start_time TIME NOT NULL,
+    end_time TIME NOT NULL, 
+    FOREGIN KEY (barber_id) REFERENCES barbers(id),
+    UNIQUE (barber_id, weekday)
+    CHECK(end_time > start_time)
+
+);
