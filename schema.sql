@@ -34,3 +34,11 @@ CREATE TABLE working_hours(
     CHECK(end_time > start_time)
 
 );
+
+CREATE TABLE days_off (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  barber_id INT UNSIGNED NOT NULL,
+  day_off DATE NOT NULL,
+  FOREIGN KEY (barber_id) REFERENCES barbers(id),
+  UNIQUE (barber_id, day_off)
+);
